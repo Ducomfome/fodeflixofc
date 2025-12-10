@@ -5,12 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FODE-FLIX | Acesso VIP</title>
     
-    <!-- ESTE É O ÚNICO ARQUIVO NECESSÁRIO PARA O SITE FUNCIONAR. -->
-    
-    <!-- Tailwind CSS (Estilização) -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Fonts (Google Fonts) -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,11 +16,10 @@
     <!-- Icons (Lucide) -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Script de Rastreamento Track4You -->
+    <!-- Rastreamento -->
     <script src="https://track4you.app/a08da3c7-af56-4790-adc8-6580f8995aca.js" defer></script>
 
     <style>
-        /* CSS Global e Ajustes finos */
         body {
             font-family: 'Inter', sans-serif;
             background-color: #141414;
@@ -31,32 +28,27 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Esconder scrollbar mas manter funcionalidade (Estilo Netflix) */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Animações */
         @keyframes slide-up {
             from { transform: translateY(100%); }
             to { transform: translateY(0); }
         }
         .animate-slide-up { animation: slide-up 0.5s ease-out forwards; }
         
-        /* Cursores para indicar arraste */
         .cursor-grab { cursor: grab; }
         .cursor-grabbing { cursor: grabbing; }
 
-        /* Seleção de texto vermelha */
         ::selection {
             background-color: #E50914;
             color: white;
         }
     </style>
-<link rel="stylesheet" href="/index.css">
 </head>
 <body>
 
-    <!-- 1. TIKTOK OVERLAY (Proteção contra navegador embutido) -->
+    <!-- TIKTOK OVERLAY -->
     <div id="tiktok-overlay" class="hidden fixed inset-0 z-[60] min-h-screen bg-[#141414] text-white flex-col items-center justify-center p-6 text-center font-sans">
         <div class="absolute top-2 right-4 flex flex-col items-center animate-bounce duration-1000">
             <i data-lucide="arrow-up-right" class="w-10 h-10 text-[#E50914] stroke-[3]"></i>
@@ -112,7 +104,7 @@
         </button>
     </div>
 
-    <!-- 2. APLICAÇÃO PRINCIPAL -->
+    <!-- MAIN APP -->
     <div id="main-app" class="pb-24 md:pb-20">
         
         <!-- NAVBAR -->
@@ -141,16 +133,14 @@
             </div>
         </nav>
 
-        <!-- HERO SECTION (Banner Principal) -->
+        <!-- HERO -->
         <div class="relative h-[80vh] w-full block group overflow-hidden z-0">
-            <!-- Imagem de Fundo Linkada -->
             <a href="#" class="dynamic-link absolute inset-0 w-full h-full cursor-pointer z-0 block" aria-label="Acessar Canal">
                 <img id="hero-image" src="" alt="Hero Background" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#141414] h-full w-full pointer-events-none"></div>
                 <div class="absolute inset-0 bg-gradient-to-r from-[#141414]/80 via-transparent to-transparent h-full w-full pointer-events-none"></div>
             </a>
 
-            <!-- Texto e Botões -->
             <div class="absolute bottom-[20%] left-4 md:left-12 max-w-2xl space-y-4 pointer-events-none z-10">
                 <div class="flex items-center gap-2 mb-2">
                     <span class="bg-[#E50914] text-white text-[10px] md:text-xs font-bold px-2 py-1 rounded shadow-sm">TOP 1 NO BRASIL</span>
@@ -165,7 +155,6 @@
                     Entre agora no nosso canal privado e tenha acesso imediato.
                 </p>
 
-                <!-- Botões de Ação (Forms para compatibilidade com Pixel) -->
                 <div class="flex items-center gap-3 pt-4 pointer-events-auto">
                     <form class="dynamic-form" action="#" target="_blank">
                         <button type="submit" class="bg-white text-black hover:bg-white/90 transition flex items-center gap-2 px-6 md:px-8 py-2 md:py-3 rounded font-bold text-sm md:text-lg hover:scale-105 transform duration-200 shadow-lg cursor-pointer border-none">
@@ -184,10 +173,10 @@
             </div>
         </div>
 
-        <!-- LISTAS DE VÍDEOS (Injetadas via Javascript abaixo) -->
+        <!-- LISTAS DE VÍDEOS -->
         <div id="video-rows-container" class="relative z-10 -mt-20 md:-mt-32 space-y-4"></div>
 
-        <!-- FOOTER SIMPLES -->
+        <!-- FOOTER -->
         <footer class="px-4 md:px-12 py-12 mt-12 text-gray-500 text-sm text-center">
             <a href="#" class="dynamic-link cursor-pointer hover:underline text-[#E50914] flex items-center justify-center gap-1 mb-8 no-underline">
                 <span>Acessar Canal Oficial</span>
@@ -197,7 +186,7 @@
         </footer>
     </div>
 
-    <!-- 3. STICKY FOOTER (Barra fixa no rodapé) -->
+    <!-- STICKY FOOTER -->
     <div id="sticky-footer" class="fixed bottom-0 left-0 right-0 z-40 bg-[#141414]/95 backdrop-blur-sm border-t border-gray-800 p-3 md:p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.5)] animate-slide-up">
         <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
             <div class="hidden md:flex flex-col">
@@ -217,15 +206,12 @@
         </div>
     </div>
 
-    <!-- 4. LÓGICA DO SITE (Javascript Puro) -->
     <script>
-        // CONFIGURAÇÃO GERAL
         const CONFIG = {
             TELEGRAM_LINK: 'https://t.me/+ZWJgZ0ojKgwwN2U5',
             HERO_IMAGE: "https://pub-9ad786fb39ec4b43b2905a55edcb38d9.r2.dev/bannerprincipal.jpg"
         };
 
-        // DADOS DOS BANNERS/VIDEOS
         const CATEGORIES = [
             {
                 title: "🔥 Vazados do Momento",
@@ -273,59 +259,60 @@
             }
         ];
 
-        // --- FUNÇÕES DO SISTEMA ---
-
-        // 1. Gera Link com Rastreamento (Ex: site.com/abc -> telegram...?ref=abc)
+        // FUNÇÃO DE SLUGS (LINKS DINÂMICOS)
         function getDynamicLink() {
-            // Pega o que vem depois da barra na URL atual (slug)
-            const slug = window.location.pathname.replace(/^\/|\/$/g, '');
-            let finalLink = CONFIG.TELEGRAM_LINK;
+            // 1. Tenta pegar o SLUG da URL (ex: site.com/brasil)
+            let slug = window.location.pathname;
             
-            // Se tiver slug, adiciona ?ref=slug ou &ref=slug
+            // Remove barras do início e fim
+            slug = slug.replace(/^\/+|\/+$/g, '');
+
+            // Ignora se for 'index.html' (para testes locais não quebrarem)
+            if (slug.toLowerCase() === 'index.html') slug = '';
+
+            // 2. Fallback: Se não tiver slug no Path, tenta pegar de Query Params (?ref=brasil)
+            if (!slug) {
+                const params = new URLSearchParams(window.location.search);
+                slug = params.get('ref') || params.get('slug') || '';
+            }
+
+            // 3. Monta o link final
+            // Se tiver slug (ex: 'brasil'), o link vira telegram...?ref=brasil
+            // Se não tiver slug, o link fica o padrão.
+            let finalLink = CONFIG.TELEGRAM_LINK;
             if (slug) {
                 const separator = finalLink.includes('?') ? '&' : '?';
                 finalLink = `${finalLink}${separator}ref=${slug}`;
             }
+            
             return finalLink;
         }
 
-        // 2. Aplica os links a todos os botões da página
         function setupLinks() {
             const link = getDynamicLink();
-            
-            // Links normais (<a>)
             document.querySelectorAll('.dynamic-link').forEach(el => {
                 el.href = link;
                 el.target = '_blank';
                 el.rel = 'noopener noreferrer';
             });
-
-            // Formulários (<form>)
             document.querySelectorAll('.dynamic-form').forEach(el => {
                 el.action = link;
                 el.target = '_blank';
             });
         }
 
-        // 3. Verifica se está no TikTok e mostra o alerta
         function checkTikTok() {
             const ua = navigator.userAgent.toLowerCase();
             const isInApp = ['tiktok', 'bytedance', 'aweme', 'musical_ly', 'trill'].some(keyword => ua.includes(keyword));
-            
             if (isInApp) {
                 document.getElementById('tiktok-overlay').classList.remove('hidden');
                 document.getElementById('tiktok-overlay').classList.add('flex');
-                
-                // Esconde o site atrás do alerta
                 document.getElementById('main-app').style.display = 'none';
                 document.getElementById('sticky-footer').style.display = 'none';
-                
-                // Preenche o campo de copiar
                 document.getElementById('url-input').value = window.location.href;
             }
         }
 
-        // 4. Renderiza as listas de vídeos (Carrossel)
         function renderContent() {
             document.getElementById('hero-image').src = CONFIG.HERO_IMAGE;
             const container = document.getElementById('video-rows-container');
@@ -335,16 +322,9 @@
                 const rowId = `row-${idx}`;
                 const html = `
                 <div class="space-y-2 mb-8 px-4 md:px-12 group relative z-20">
-                    <!-- Título da Categoria -->
                     <a href="${link}" target="_blank" class="text-white text-lg md:text-2xl font-semibold cursor-pointer hover:text-gray-300 transition w-fit block no-underline">${cat.title}</a>
-                    
                     <div class="relative group/row">
-                        <!-- Seta Esquerda -->
-                        <button onclick="scrollRow('${rowId}', 'left')" class="absolute left-0 top-0 bottom-0 z-40 bg-black/50 hover:bg-black/70 w-12 items-center justify-center hidden md:flex opacity-0 group-hover/row:opacity-100 transition-opacity duration-300 cursor-pointer border-none text-white">
-                            <i data-lucide="chevron-left" class="w-8 h-8"></i>
-                        </button>
-
-                        <!-- Lista de Imagens (Scroll Horizontal) -->
+                        <button onclick="scrollRow('${rowId}', 'left')" class="absolute left-0 top-0 bottom-0 z-40 bg-black/50 hover:bg-black/70 w-12 items-center justify-center hidden md:flex opacity-0 group-hover/row:opacity-100 transition-opacity duration-300 cursor-pointer border-none text-white"><i data-lucide="chevron-left" class="w-8 h-8"></i></button>
                         <div id="${rowId}" class="scroll-container flex gap-2 overflow-x-auto no-scrollbar scroll-smooth py-4 select-none cursor-grab"
                              onmousedown="startDrag(event, this)" 
                              onmouseleave="stopDrag()" 
@@ -353,27 +333,19 @@
                             ${cat.items.map(img => `
                                 <a href="${link}" target="_blank" class="relative min-w-[240px] md:min-w-[320px] aspect-video rounded overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 hover:z-50 shadow-lg group/item block" onclick="handleLinkClick(event)">
                                     <img src="${img}" class="w-full h-full object-cover pointer-events-none" loading="lazy" />
-                                    <!-- Overlay de Play -->
                                     <div class="absolute inset-0 bg-black/40 opacity-0 group-hover/item:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
                                         <i data-lucide="play-circle" class="text-white w-12 h-12 drop-shadow-lg"></i>
                                     </div>
-                                    <!-- Badge NOVO -->
                                     <div class="absolute top-2 right-2 bg-[#E50914] text-white text-[10px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover/item:opacity-100 transition duration-300 pointer-events-none">NOVO</div>
                                 </a>
                             `).join('')}
                         </div>
-
-                        <!-- Seta Direita -->
-                        <button onclick="scrollRow('${rowId}', 'right')" class="absolute right-0 top-0 bottom-0 z-40 bg-black/50 hover:bg-black/70 w-12 items-center justify-center hidden md:flex opacity-0 group-hover/row:opacity-100 transition-opacity duration-300 cursor-pointer border-none text-white">
-                            <i data-lucide="chevron-right" class="w-8 h-8"></i>
-                        </button>
+                        <button onclick="scrollRow('${rowId}', 'right')" class="absolute right-0 top-0 bottom-0 z-40 bg-black/50 hover:bg-black/70 w-12 items-center justify-center hidden md:flex opacity-0 group-hover/row:opacity-100 transition-opacity duration-300 cursor-pointer border-none text-white"><i data-lucide="chevron-right" class="w-8 h-8"></i></button>
                     </div>
                 </div>`;
                 container.insertAdjacentHTML('beforeend', html);
             });
         }
-
-        // --- LÓGICA DE INTERAÇÃO (Scroll e Drag) ---
 
         let isDown = false;
         let startX;
@@ -407,7 +379,6 @@
         };
 
         window.handleLinkClick = (e) => {
-            // Se estiver arrastando, não clica no link
             if (isDragging) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -420,25 +391,17 @@
             row.scrollBy({ left: direction === 'left' ? -amount : amount, behavior: 'smooth' });
         };
 
-        // --- BOTÃO COPIAR (TikTok) ---
         document.getElementById('copy-btn').addEventListener('click', function() {
             const input = document.getElementById('url-input');
             input.select();
             input.setSelectionRange(0, 99999);
-            
-            try {
-                navigator.clipboard.writeText(input.value);
-            } catch(e) {
-                document.execCommand('copy');
-            }
-
+            try { navigator.clipboard.writeText(input.value); } catch(e) { document.execCommand('copy'); }
             const btn = this;
             const originalHtml = btn.innerHTML;
             btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> Copiado`;
             btn.classList.replace('bg-white', 'bg-green-600');
             btn.classList.replace('text-black', 'text-white');
-            lucide.createIcons(); // Recria o ícone check
-
+            lucide.createIcons();
             setTimeout(() => {
                 btn.innerHTML = originalHtml;
                 btn.classList.replace('bg-green-600', 'bg-white');
@@ -454,7 +417,6 @@
             document.getElementById('sticky-footer').style.display = 'block';
         });
 
-        // --- EFEITO SCROLL DA NAVBAR ---
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 0) {
@@ -466,15 +428,12 @@
             }
         });
 
-        // --- INICIALIZAR TUDO ---
         window.addEventListener('DOMContentLoaded', () => {
             checkTikTok();
             setupLinks();
             renderContent();
-            lucide.createIcons(); // Transforma <i data-lucide> em SVG
+            lucide.createIcons();
         });
-
     </script>
-<script type="module" src="/index.tsx"></script>
 </body>
 </html>
