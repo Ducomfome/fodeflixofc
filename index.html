@@ -259,42 +259,44 @@
             }
         ];
 
-        // FUNÇÃO DE SLUGS (LINKS DINÂMICOS)
+        // --- LÓGICA DE LINKS DINÂMICOS (SLUGS) ---
         function getDynamicLink() {
-            // 1. Tenta pegar o SLUG da URL (ex: site.com/brasil)
-            let slug = window.location.pathname;
+            // Decodifica a URL (caso venha com %20 etc)
+            const path = decodeURIComponent(window.location.pathname);
             
-            // Remove barras do início e fim
-            slug = slug.replace(/^\/+|\/+$/g, '');
+            // Remove barras iniciais e finais
+            const cleanPath = path.replace(/^\/+|\/+$/g, '');
+            
+            // Divide em pedaços e pega o último (ex: /brasil -> brasil)
+            const segments = cleanPath.split('/');
+            let slug = segments.length > 0 ? segments[segments.length - 1] : '';
 
-            // Ignora se for 'index.html' (para testes locais não quebrarem)
-            if (slug.toLowerCase() === 'index.html') slug = '';
-
-            // 2. Fallback: Se não tiver slug no Path, tenta pegar de Query Params (?ref=brasil)
-            if (!slug) {
+            // Se for index.html ou vazio, tentamos pegar query param (?ref=brasil)
+            if (!slug || slug.toLowerCase() === 'index.html') {
                 const params = new URLSearchParams(window.location.search);
                 slug = params.get('ref') || params.get('slug') || '';
             }
 
-            // 3. Monta o link final
-            // Se tiver slug (ex: 'brasil'), o link vira telegram...?ref=brasil
-            // Se não tiver slug, o link fica o padrão.
+            // Se achou um slug (ex: 'brasil'), monta o link com ?ref=brasil
             let finalLink = CONFIG.TELEGRAM_LINK;
             if (slug) {
                 const separator = finalLink.includes('?') ? '&' : '?';
                 finalLink = `${finalLink}${separator}ref=${slug}`;
             }
-            
             return finalLink;
         }
 
         function setupLinks() {
             const link = getDynamicLink();
+            
+            // Atualiza links <a>
             document.querySelectorAll('.dynamic-link').forEach(el => {
                 el.href = link;
                 el.target = '_blank';
                 el.rel = 'noopener noreferrer';
             });
+
+            // Atualiza formulários
             document.querySelectorAll('.dynamic-form').forEach(el => {
                 el.action = link;
                 el.target = '_blank';
@@ -316,7 +318,7 @@
         function renderContent() {
             document.getElementById('hero-image').src = CONFIG.HERO_IMAGE;
             const container = document.getElementById('video-rows-container');
-            const link = getDynamicLink();
+            const link = getDynamicLink(); // Pega o link correto aqui também
 
             CATEGORIES.forEach((cat, idx) => {
                 const rowId = `row-${idx}`;
@@ -347,6 +349,7 @@
             });
         }
 
+        // --- ARRASTAR E ROLAGEM ---
         let isDown = false;
         let startX;
         let scrollLeft;
